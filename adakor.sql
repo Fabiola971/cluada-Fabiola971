@@ -31,11 +31,11 @@ CREATE TABLE conge (
 );
 
 CREATE TABLE badgeage (
-  id INTEGER PRIMARY KEY,
-  employe_id INTEGER NOT NULL REFERENCES employe(id),
-  horodatage TIMESTAMP NOT NULL,
-  sens sens_badge NOT NULL,
-  porte VARCHAR(20) NOT NULL
+  id INTEGER PRIMARY KEY, --type INTEGER, contraintes PRIMARY KEY
+  employe_id INTEGER NOT NULL REFERENCES employe(id),-- type INTEGER, contraintes NOT NULL, FOREIGN KEY
+  horodatage TIMESTAMP NOT NULL,-- type TIMESTAMP, contraintes NOT NULL
+  sens sens_badge NOT NULL, --     contraintes NOT NULL
+  porte VARCHAR(20) NOT NULL--type VARCHAR(20), contraintes NOT NULL
 );
 
 CREATE TABLE acces_parking (
