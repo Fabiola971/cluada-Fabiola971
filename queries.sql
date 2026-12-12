@@ -17,9 +17,39 @@ SELECT s.nom, COUNT(e.nom) FROM employe e JOIN service s ON e.service_id = s.id 
 (7 rows)
 
 --Question 3
-SELECT SUM(prix_centimes)* 10 AS chiffreAffaires_Euros FROM transaction_cafe;
- chiffreaffaires_euros 
+SELECT SUM(prix_centimes)/ 100 AS chiffreAffaires_Euros FROM transaction_cafe;
+chiffreaffaires_euros 
 -----------------------
-                904600
+                   904
 
 --Question 4
+SELECT boisson, COUNT(boisson) FROM transaction_cafe GROUP BY boisson ORDER BY COUNT(boisson) DESC;
+  boisson   | count 
+------------+-------
+ espresso   |   431
+ chocolat   |   418
+ allonge    |   411
+ cappuccino |   400
+ the        |   396
+ -- La boisson la plus poulaire chez ADAKOR est l'expresso.
+
+ --Question 5
+ SELECT e.nom, e.prenom, SUM(prix_centimes) / 100  AS total_euros  FROM employe e JOIN transaction_cafe t ON e.id = t.employe_id GROUP BY e.nom, e.prenom ORDER BY total_euros DESC;
+    nom    |  prenom  | total_euros 
+-----------+----------+-------------
+ Petit     | Marc     |         143
+ Weber     | Julien   |          28
+ Diallo    | Aïssatou |          27
+ Delcourt  | Anne     |          27
+ Dubois    | Elise    |          26
+ Blanchard | Nicolas  |          24
+ Leroy     | Antoine  |          24
+ Da Silva  | Ines     |          24
+ Bouaziz   | Yanis    |          23
+ Vidal     | Margaux  |          23
+ Garnier   | Thomas   |          23
+ Kowalski  | Eva      |          23
+ Perrin    | Sophie   |          23
+
+-- Question 6
+
