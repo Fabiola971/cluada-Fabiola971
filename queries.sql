@@ -52,4 +52,7 @@ SELECT boisson, COUNT(boisson) FROM transaction_cafe GROUP BY boisson ORDER BY C
  Perrin    | Sophie   |          23
 
 -- Question 6
+SELECT e.id, e.nom, e.prenom, COUNT(DISTINCT horodatage::date), COUNT(boisson) FROM employe e JOIN transaction_cafe t ON e.id = t.employe_id GROUP BY e.id, e.nom, e.prenom HAVING COUNT(boisson) * 1.0 / COUNT(DISTINCT horodatage::date) > 4;
 
+-- Question 7
+SELECT e.id, e.nom, e.prenom, EXTRACT(HOUR FROM t.horodatage) AS heure, t.boisson, COUNT(*)  FROM employe e JOIN transaction_cafe t ON e.id = t.employe_id WHERE t.employe_id = 3 GROUP BY e.id, e.nom, e.prenom, heure, t.boisson ORDER BY heure, t.boisson;
