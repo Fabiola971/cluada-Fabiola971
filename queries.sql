@@ -56,3 +56,11 @@ SELECT e.id, e.nom, e.prenom, COUNT(DISTINCT horodatage::date), COUNT(boisson) F
 
 -- Question 7
 SELECT e.id, e.nom, e.prenom, EXTRACT(HOUR FROM t.horodatage) AS heure, t.boisson, COUNT(*)  FROM employe e JOIN transaction_cafe t ON e.id = t.employe_id WHERE t.employe_id = 3 GROUP BY e.id, e.nom, e.prenom, heure, t.boisson ORDER BY heure, t.boisson;
+
+-- Question 8
+SELECT * FROM badgeage WHERE horodatage::time > '21:00' ORDER BY horodatage::date ASC;
+
+-- Question 9
+SELECT e.id, e.nom, b.sens,b.porte, b.horodatage::date FROM badgeage b JOIN employe e ON b.employe_id = e.id  WHERE horodatage::time > '21:00' AND b.sens = 'entree' ORDER BY horodatage::date;
+
+-- Question 10
